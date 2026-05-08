@@ -1,0 +1,108 @@
+<%- include('common/header', {title:'Viewstudent'})%>
+<hr><hr>
+<h1 class="k" align="center">Student's List</h1>
+
+<hr><hr>
+
+<br><br>
+
+
+<% if (locals.message){%>
+<div class="alert alert-success" role="alert">
+    <%=message%>
+</div>
+<%}%>
+<table class="table table-striped" id="student_table" align="center" border="4px solid">   
+    <thead>
+        <tr>
+            <th>Student Id</th>
+            <th>Student Name</th>
+            <th>Student Number</th>
+            <th>Branch</th>
+            <th>Manage</th>
+        </tr>
+</thead>
+    <tbody>
+        <% for (let i=0;i<students.length;i++){ %>
+        <tr>
+            <td><%=students[i].id%></td>
+            <td><%=students[i].name%></td>
+            <td><%=students[i].roll%></td>
+            <td><%=students[i].branch%></td>
+            <td>
+                <a href="/delete_student/<%=students[i].id%>" class="btn btn-danger" onclick="return confirm ('Are You Sure');">Delete</a>
+                <a href="/update_student" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#studentModal" onclick="student_set_data('<%=students[i].id%>','<%=students[i].name%>','<%=students[i].roll%>','<%=students[i].branch%>')">Update</a>
+            </td>
+        </tr>    
+        <%}%>
+    </tbody>
+    
+</table>
+
+<!-- student Modal start -->
+<div class="modal fade modal-lg " id="studentModal" tabindex="-1" aria-labelledby="studentModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="studentModalLabel">Edit Student Details</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body" style="background-color: gray">
+        <form action="/update_student" method="post">
+            <div class="mt-2" style="color: white;" >
+                <label for="studentid">Student Id</label>
+                <input type="text" readonly name="id" id="studentid" required class="form-control">
+            </div>
+
+            <div class="mt-2" style="color: white;">
+                <label for="stuname">Student Name</label>
+                <input type="text" name="name" id="stuname" required class="form-control">
+            </div>
+
+            <div class="mt-2" style="color: white;">
+                <label for="sturoll">Student Roll No.</label>
+                <input type="text" readonly name="roll" id="sturoll" required class="form-control">
+            </div>
+
+            <div class="mt-2" style="color: white;">
+                <label for="stubranch">Branch</label>
+                <input type="text" name="branch" id="stubranch" required class="form-control">
+            </div>
+
+            <div class="mt-4" text-center align="center">
+                <button class="btn btn-primary">Update Now</button>
+            </div>
+
+        </form>
+      </div>
+      
+    </div>
+  </div>
+</div>
+<!-- student Modal end -->
+
+
+<script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.datatables.net/2.3.7/js/dataTables.js"></script>
+<script src=" https://cdn.datatables.net/2.3.7/js/dataTables.bootstrap5.js"></script>
+
+<script>
+    $(document).ready(function(){
+         $('#student_table').DataTable();
+    });
+
+    function student_set_data(id,name,roll,branch){
+        document.getElementById('studentid').value=id;
+         document.getElementById('stuname').value=name;
+          document.getElementById('sturoll').value=roll;
+           document.getElementById('stubranch').value=branch;
+    }
+   
+</script>
+
+<br><br><br><br><br><br><br><br><hr><hr>
+
+
+
+<%- include('common/footer') %>

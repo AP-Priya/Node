@@ -1,0 +1,130 @@
+<%- include('common/header', {title:'Viewemployee'})%>
+
+<hr><hr>
+
+<h1 class="k" align="center">Employee's List</h1>
+
+<hr><hr>
+
+<br><br><br>
+
+<% if (locals.message){%>
+<div class="alert alert-success" role="alert">
+    <%=message%>
+</div>
+<%}%>
+<table class="table table-striped" id="employee_table" align="center" border="4px solid">   
+    <thead>
+        <tr>
+            <th>Employee Id</th>
+            <th>Employee Name</th>
+            <th>E-Mail</th>
+            <th>Department</th>
+            <th>Gender</th>
+            <th>Address</th>
+            <th>Manage</th>
+        </tr>
+</thead>
+    <tbody>
+        <% for (let i=0;i<employees.length;i++){ %>
+        <tr>
+            <td><%=employees[i].id%></td>
+            <td><%=employees[i].name%></td>
+            <td><%=employees[i].email%></td>
+            <td><%=employees[i].department%></td>
+             <td><%=employees[i].gender%></td>
+            <td><%=employees[i].address%></td>
+            <td>
+             <a href="/delete_employee/<%=employees[i].id%>" class="btn btn-danger" onclick="return confirm ('Are You Sure');">Delete</a>
+             <a href="/update_employee" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#employeeModal" onclick="employee_set_data('<%=employees[i].id%>','<%=employees[i].name%>','<%=employees[i].email%>','<%=employees[i].department%>','<%=employees[i].gender%>','<%=employees[i].address%>')">Update</a>
+        </td>
+            </tr>    
+        <%}%>
+    </tbody>
+    
+</table>
+
+
+<!-- student Modal start -->
+<div class="modal fade modal-lg " id="employeeModal" tabindex="-1" aria-labelledby="employeeModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="employeeModalLabel">Edit Employee Details</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body" style="background-color: gray">
+        <form action="/update_employee" method="post">
+            <div class="mt-2" style="color: white;" >
+                <label for="employeeid">employee Id</label>
+                <input type="text" readonly name="id" id="employeeid" required class="form-control">
+            </div>
+
+            <div class="mt-2" style="color: white;">
+                <label for="empname">Employee Name</label>
+                <input type="text" name="name" id="empname" required class="form-control">
+            </div>
+
+            <div class="mt-2" style="color: white;">
+                <label for="empemail">E-Mail</label>
+                <input type="text"  name="email" id="empemail" required class="form-control">
+            </div>
+
+              <div class="mt-2" style="color: white;">
+                <label for="empdepartment">Department</label>
+                <input type="text"  name="department" id="empdepartment" required class="form-control">
+            </div>
+
+
+            <div class="mt-2" style="color: white;">
+                <label for="empgender">Gender</label>
+                <input type="text" name="gender" id="empgender" required class="form-control">
+            </div>
+
+            
+            <div class="mt-2" style="color: white;">
+                <label for="empaddress">Address</label>
+                <input type="text" name="address" id="empaddress" required class="form-control">
+            </div>
+
+            <div class="mt-4" text-center align="center">
+                <button class="btn btn-primary">Update Now</button>
+            </div>
+
+        </form>
+      </div>
+      
+    </div>
+  </div>
+</div>
+<!-- student Modal end -->
+
+
+
+<script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.datatables.net/2.3.7/js/dataTables.js"></script>
+<script src=" https://cdn.datatables.net/2.3.7/js/dataTables.bootstrap5.js"></script>
+
+<script>
+    $(document).ready(function(){
+         $('#employee_table').DataTable();
+    });
+   
+
+    function employee_set_data(id,name,email,department,gender,address){
+        document.getElementById('employeeid').value=id;
+         document.getElementById('empname').value=name;
+          document.getElementById('empemail').value=email;
+          document.getElementById('empdepartment').value=department;
+           document.getElementById('empgender').value=gender;
+            document.getElementById('empaddress').value=address;
+    }
+   
+
+
+</script>
+
+<br><br><br><br><br><br><br><br><hr><hr>
+
+<%- include('common/footer') %>

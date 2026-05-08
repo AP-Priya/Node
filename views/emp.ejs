@@ -1,0 +1,41 @@
+<%- include('common/header',{title:'emp'})%>
+
+<hr><hr>
+    <h1 class="k">******</h1>
+     <hr><hr>
+
+<div class="container">
+    <div class="row mt-2 ">
+        <div class="col-lg-10 col-sm-6 offset-sm-2 mt-2" style="border: 2px solid gray;padding: 30px; width: 70vw; ">
+            <h1 class="text-center bg-primary text-white mb-2">Employee Registration</h1>
+            <form action="/emp" method="post" enctype="multipart/form-data">
+                <div class="mt-2">
+                    <label for=name>Employee Name</label> 
+                    <input type="text" name="name" required class="form-control">       
+                        </div>
+                        <div class="mt-2">
+                            <label for="name">Employee Department</label>
+                            <select required name="dept" class="form-controll">
+                                <option value="">Select Department</option>
+                                <option value="">it</option>
+                                <option value="">it</option>
+                                <option value=""></option>
+                                <option value=""></option>
+                            </select>
+                        </div>
+                        <div class="mt-2">
+                            <input type="file" class="form-control" required name="photo">
+                        </div>
+                        <div class="mt-2 text-center">
+                            <button class="btn btn-primary">Add Now</button>
+                        </div>
+            </form>
+
+            <% if(locals.message){%>
+            <div class="alert alert-success mt-2"><%=message%></div>
+           <% } %>
+        </div>
+    </div>
+</div>
+
+<%- include('common/footer') %>

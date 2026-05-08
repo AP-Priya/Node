@@ -1,0 +1,78 @@
+<%- include('common/header',{title:'employee'}) %>
+<hr><hr>
+<h1 class="k" >Employee Registration</h1>
+
+ <hr><hr>
+ <style>
+    input[type="text"],
+    input[type="email"] {
+        border:none;
+        border-bottom: 2px solid #555;
+        outline: none;
+        background: transparent;
+    }
+ </style>
+ 
+  <center>
+                <div class=" card2">
+            <form action="/employee" method="post">
+                <table align="center" cellpadding="8">
+                    <h2 style="color: RED;">EMPLOYEE REGISTRATION FORM</h2>
+                   <tr>
+                <td><label for="name" style="font-size: 20px; color:rgb(108, 9, 173);"> Name:</label></td>
+                <td><input type="text" name="name" id="name"  style="height: 25px; width: 250px;" required class="form-control"></td>
+                   </tr>
+
+                <tr >
+                <td><label for="email" style="font-size: 20px; color:rgb(108, 9, 173);">Email-Id.:</label></td>
+                <td><input type="email" name="email" id="email" style="width: 250px; height: 25px;"  required class="form-control"></td>
+                </tr>
+
+                <tr>
+                <td><label for="department" style="font-size: 20px; color:rgb(108, 9, 173);">Department:</label></td>
+                <td><select type="text" size="20" name="department" id="department" style="height: 25px;">
+                    <option style="height: 25px; width: 240px;">SELECT</option>
+                    <option>HR</option>
+                    <option>IT</option>
+                    <option>Sales</option>
+                    <option>Marketing</option>
+                    <option>Finance</option>
+                    <option>Operations</option>
+                    <option>Customer Support</option>
+                </select></td>
+                </tr>
+
+                <tr>
+           <td><label for="gender" style="font-size: 20px; color:rgb(108, 9, 173);">Gender :</label></td>
+           <td><input type="radio" name="gender" value="male">Male
+            <input type="radio" name="gender" value="Female">Female
+            </td>
+            </tr>
+            
+             <tr>
+                <td><label for="address" style="font-size: 20px; color:rgb(108, 9, 173);">Address :</label></td>
+                <td><textarea name="address" rows="4" cols="33"></textarea></td>
+            </tr>
+            <tr>
+                
+
+                 <tr>
+                <td colspan="2" align="RIGHT" style="color: blue;"><input type="submit" value="submit" style="background-color: rgb(108, 9, 173); color: white; width: 260px; height: 40px; font-size: 20px;" class="btn btn-primary"/></td>
+                 </tr>
+           
+            
+                </table>
+                      <% if(locals.message) { %>
+                <h4 style="color: green;" align="center"><%=message%></h4>
+            <%} %>
+
+            </form>
+            </center>
+            </div>
+            
+
+
+ <br><br><br><br>
+<hr><hr>
+
+<%- include('common/footer') %>

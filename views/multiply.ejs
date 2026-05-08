@@ -1,0 +1,35 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body> -->
+    <%- include('common/header',{title:'Multiplication'}) %>
+    <hr><hr>
+    <h1 class="k">Multiplication Application</h1>   <hr><hr><br>
+    <center>
+        <div class="card">
+        <form action="find_multi" method="post">
+            <!-- Enter A Value <input type="number" name="a" required><br><br>
+            Enter B Value <input type="number" name="b" required><br><br>  -->
+            <br><br><br>
+              <input type="number" placeholder="Enter A Value" name="a" style="height: 25px; width: 300px;" required><br><br>
+              <input type="number" name="b" style="height: 25px; width: 300px;" placeholder="Enter B Value" required><br><br>  
+            <input style="background-color: rgb(108, 9, 173); color: white; height: 30px; width: 100px;" type="submit" value="submit">
+            <br><br><hr>
+        </form>
+        <% if(locals.ans) {%>
+        <h2 style="color: red;">Result: <%= ans %></h2>
+        <% } %>
+        </div>
+    </center>
+<br><br><br><br>
+<hr><hr>
+
+<%- include('common/footer') %>
+
+
+<!-- </body>
+</html> -->

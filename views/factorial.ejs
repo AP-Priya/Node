@@ -1,0 +1,50 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body> -->
+
+     <%- include('common/header',{title:'Factorial'}) %>
+
+     <style>
+        .card1{
+   display: flexbox;
+        width: 40vw;
+        height: 20vh;
+        background: linear-gradient(120deg, #c2c2d8, #808a9c);;
+    padding: 20px;
+    gap: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 10px rgb(0, 0, 0, 1);
+        }
+     </style>
+
+
+     <hr><hr>
+    <h1  class="k">Factorial Calculator </h1>
+     <hr><hr><br><br><br><br>
+    <center>
+        <div class="card1">
+    <form action="/factorial" method="POST">
+          <br><br> 
+        <input type="number" name="num" placeholder="Enter Number" style="height: 25px; width: 300px;" required>
+        <button style="background-color: rgb(108, 9, 173); color: white; width: 150px; height: 30px;" type="submit">Calculate</button>
+        <br><br><hr>
+    </form>
+    <% if (result != null){ %>
+    <h3 style="color: red;">Factorial is: <%=result %></h3>
+<% } %>
+        </div>
+    </center>
+
+    <br><br><br><br><br><br><br><br>
+    <hr><hr>
+
+<%- include('common/footer') %>
+
+
+<!-- </body>
+</html> -->
